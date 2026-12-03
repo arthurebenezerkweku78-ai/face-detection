@@ -1,0 +1,14 @@
+# secrets — never commit
+.env
+.env.local
+.env*.local
+
+# vercel
+.vercel
+
+# deps (not needed for this project, but just in case)
+node_modules
+
+# misc
+.DS_Store
+*.log

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facial Identification</title>
+    <meta
+      name="description"
+      content="Upload an image or use your webcam to run Ultralytics facial identification."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Facial Identification</h1>
+        <p>Powered by your Ultralytics model — upload a photo or use your webcam.</p>
+      </header>
+
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="upload" role="tab">Upload image</button>
+          <button class="tab" data-mode="webcam" role="tab">Webcam</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="stage">
+          <div id="mediaWrap" class="media-wrap">
+            <img id="preview" alt="Uploaded preview" hidden />
+            <video id="video" autoplay playsinline muted hidden></video>
+            <div id="placeholder" class="placeholder">
+              No image selected yet.<br />Choose a photo to identify.
+            </div>
+            <canvas id="overlay" class="overlay"></canvas>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div id="uploadControls" class="control-group">
+            <input id="fileInput" class="file-input" type="file" accept="image/*" />
+            <button class="btn primary" id="chooseBtn">Choose image</button>
+          </div>
+
+          <div id="webcamControls" class="control-group" hidden>
+            <button class="btn primary" id="startCamBtn">Start camera</button>
+            <button class="btn primary" id="captureBtn" hidden>Capture &amp; detect</button>
+            <button class="btn danger" id="stopCamBtn" hidden>Stop camera</button>
+          </div>
+
+          <div class="slider-row">
+            <label for="conf">Confidence</label>
+            <input id="conf" type="range" min="0.01" max="1" step="0.01" value="0.25" />
+            <span id="confVal">0.25</span>
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status"></div>
+
+        <div class="results">
+          <h2>Detections</h2>
+          <p id="emptyNote" class="empty-note">No results to show.</p>
+          <ul id="resultList" class="result-list" hidden></ul>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        Your API key stays on the server and is never sent to the browser.
+      </p>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
